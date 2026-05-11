@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración general del documento -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineMax</title>
+
+    <!-- Fuente principal utilizada en la interfaz -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Encabezado principal -->
+    <header>
+        <h1>CineMax</h1>
+    </header>
+
+    <main id="app-container">
+
+        <!-- Sección de cartelera -->
+        <section id="seccion-cartelera">
+            <h2>Películas en Cartelera</h2>
+
+            <!-- Contenedor dinámico de películas -->
+            <div id="contenedor-peliculas" class="grid-peliculas"></div>
+        </section>
+
+        <!-- Sección de selección de cine y horario -->
+        <section id="seccion-reserva" class="hidden">
+
+            <!-- Botón de navegación -->
+            <button class="btn-secundario" onclick="cambiarSeccion('seccion-cartelera')">
+                ← Volver
+            </button>
+
+            <h2 id="titulo-peli-reserva"></h2>
+
+            <!-- Cines disponibles -->
+            <div id="opciones-cine" class="contenedor-opciones"></div>
+
+            <!-- Horarios disponibles -->
+            <div id="opciones-horarios" class="contenedor-opciones"></div>
+        </section>
+
+        <!-- Sección de confirmación de compra -->
+        <section id="seccion-pago" class="hidden">
+
+            <button class="btn-secundario" onclick="cambiarSeccion('seccion-reserva')">
+                ← Volver
+            </button>
+
+            <h2>Finalizar Compra</h2>
+
+            <!-- Formulario de datos del cliente -->
+            <form id="form-pago" class="formulario">
+
+                <input
+                    type="text"
+                    id="nombre-cliente"
+                    placeholder="Nombre completo"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="dni"
+                    placeholder="DNI"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="tarjeta"
+                    placeholder="Número de tarjeta (Simulado)"
+                    required
+                >
+
+                <button type="submit" class="btn-principal">
+                    Confirmar Reserva
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Sección de ticket final -->
+        <section id="seccion-factura" class="hidden">
+
+            <!-- El contenido se genera dinámicamente desde JavaScript -->
+            <div id="ticket-final"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Orden importante de carga:
+         primero los datos y luego la lógica principal -->
+    <script src="js/datos.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
